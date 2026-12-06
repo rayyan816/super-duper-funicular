@@ -1,30 +1,9 @@
 {
-  "version": 2,
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
-      ]
-    }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/ai", "destination": "/ai.html" },
+    { "source": "/chess", "destination": "/chess.html" },
+    { "source": "/vault", "destination": "/vault.html" },
+    { "source": "/calendar", "destination": "/calendar.html" }
   ]
 }
