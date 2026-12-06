@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaYouth AI • My Personal Vault</title>
+    <!-- Google Fonts matching NovaYouth Luxury Theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fcfbf9;
+            --bg-sidebar: rgba(255, 255, 255, 0.78);
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-input: rgba(255, 255, 255, 0.95);
+            --text-primary: #1e1b2e;
+            --text-secondary: #64748b;
+            --text-faint: #94a3b8;
+            --purple-primary: #581c87;
+            --purple-light: #7e22ce;
+            --purple-soft: rgba(126, 34, 206, 0.08);
+            --gold-accent: #b45309;
+            --gold-bright: #d97706;
+            --gold-soft: rgba(217, 119, 6, 0.12);
+            --border-gold: rgba(212, 175, 55, 0.38);
+            --border-subtle: rgba(88, 28, 135, 0.12);
+            --shadow-glass: 0 20px 45px -12px rgba(88, 28, 135, 0.12);
+            --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Luxury Aurora Background */
+        .aurora-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(135px);
+            opacity: 0.15;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+        .orb-purple {
+            width: 620px;
+            height: 620px;
+            background: #7e22ce;
+            top: -180px;
+            left: -140px;
+        }
+        .orb-gold {
+            width: 560px;
+            height: 560px;
+            background: #d97706;
+            bottom: -180px;
+            right: -120px;
+            animation-delay: -7s;
+        }
+        .orb-center {
+            width: 480px;
+            height: 480px;
+            background: #a855f7;
+            top: 40%;
+            left: 42%;
+            opacity: 0.08;
+            animation-delay: -3s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 25px) scale(1.06); }
+        }
+
+        /* =====================================================================
+           TOP NAVIGATION BAR (MACOS DOCK GLASSMORPHISM)
+           ===================================================================== */
+        .top-navbar {
+            height: 70px;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border-gold);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            flex-shrink: 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--purple-primary) 0%, var(--gold-bright) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 17px;
+            box-shadow: 0 8px 18px -4px rgba(88, 28, 135, 0.35);
+            flex-shrink: 0;
+        }
+
+        .nav-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--purple-primary);
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .nav-title span {
+            color: var(--gold-accent);
+        }
+
+        .nav-subtitle {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 99px;
+            background: var(--purple-soft);
+            border: 1px solid var(--border-gold);
+            color: var(--purple-primary);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .back-workspace-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            color: var(--purple-primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s var(--spring-easing);
+            white-space: nowrap;
+        }
+
+        .back-workspace-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(88, 28, 135, 0.2);
+            background: #ffffff;
+        }
+
+        /* =====================================================================
+           MAIN VAULT CONTAINER
+           ===================================================================== */
+        .vault-wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 38px 32px 64px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Big Luxury Hero Header + Storage Meter + Upload Trigger */
+        .vault-hero-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 32px 38px;
+            box-shadow: var(--shadow-glass);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            animation: fadeSlideIn 0.55s var(--spring-easing) forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text-block h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 700;
+            color: var(--purple-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.12;
+        }
+
+        .hero-text-block h1 span {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text-block p {
+            margin-top: 8px;
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Storage Quota Bar & Upload Button */
+        .storage-and-upload {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .storage-widget {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 14px 20px;
+            min-width: 260px;
+            flex: 1;
+        }
+
+        .storage-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--purple-primary);
+            margin-bottom: 8px;
+        }
+
+        .storage-labels span.quota-sub {
+            color: var(--gold-accent);
+        }
+
+        .storage-track {
+            width: 100%;
+            height: 9px;
+            background: rgba(88, 28, 135, 0.1);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .storage-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--purple-primary) 0%, var(--gold-bright) 100%);
+            transition: width 0.5s var(--spring-easing);
+        }
+
+        .storage-fill.danger {
+            background: linear-gradient(90deg, #dc2626 0%, #f59e0b 100%);
+        }
+
+        .upload-vault-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 26px;
+            border-radius: 18px;
+            border: none;
+            background: linear-gradient(135deg, var(--purple-primary) 0%, #3b0764 100%);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 26px -6px rgba(88, 28, 135, 0.42);
+            transition: all 0.28s var(--spring-easing);
+            white-space: nowrap;
+        }
+
+        .upload-vault-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px -6px rgba(88, 28, 135, 0.52);
+        }
+
+        .upload-vault-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: #fbbf24;
+            fill: none;
+            stroke-width: 2.2;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           SECTION FILTER BAR (ALL | PDFS | DOCS | IMAGES)
+           ===================================================================== */
+        .filter-dock-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .category-dock {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px;
+            border-radius: 99px;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 10px 28px -10px rgba(88, 28, 135, 0.14);
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .filter-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 99px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.28s var(--spring-easing);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .filter-tab:hover {
+            color: var(--purple-primary);
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--purple-primary) 0%, #3b0764 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -5px rgba(88, 28, 135, 0.4);
+        }
+
+        .tab-count {
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.2);
+            color: inherit;
+        }
+
+        .filter-tab:not(.active) .tab-count {
+            background: var(--purple-soft);
+            color: var(--purple-primary);
+        }
+
+        .search-vault-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-gold);
+            border-radius: 99px;
+            padding: 10px 18px;
+            min-width: 260px;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-vault-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13.5px;
+            color: var(--text-primary);
+            width: 100%;
+        }
+
+        /* =====================================================================
+           VAULT CARDS GRID
+           ===================================================================== */
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .vault-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 14px 34px -12px rgba(88, 28, 135, 0.12);
+            transition: all 0.32s var(--spring-easing);
+            animation: cardPop 0.38s var(--spring-easing) forwards;
+        }
+
+        @keyframes cardPop {
+            from { opacity: 0; transform: scale(0.95) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .vault-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px -12px rgba(88, 28, 135, 0.22);
+            border-color: var(--gold-bright);
+        }
+
+        /* Card Image / Document Preview Area (Clickable for Big View) */
+        .card-preview-area {
+            position: relative;
+            height: 195px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.05), rgba(217, 119, 6, 0.08));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .card-preview-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .vault-card:hover .card-preview-area img {
+            transform: scale(1.06);
+        }
+
+        .doc-preview-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .doc-icon-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 24px -6px rgba(88, 28, 135, 0.2);
+            flex-shrink: 0;
+        }
+
+        .doc-icon-badge.pdf {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.25);
+        }
+
+        .doc-icon-badge.doc {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            color: var(--purple-primary);
+            border: 1px solid rgba(88, 28, 135, 0.25);
+        }
+
+        .preview-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 27, 46, 0.35);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .card-preview-area:hover .preview-hover-overlay {
+            opacity: 1;
+        }
+
+        .preview-hover-pill {
+            padding: 8px 16px;
+            border-radius: 99px;
+            background: #ffffff;
+            color: var(--purple-primary);
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        .type-corner-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--purple-primary);
+            border: 1px solid var(--border-gold);
+            backdrop-filter: blur(8px);
+            z-index: 2;
+        }
+
+        /* Card Details & Action Buttons (Download & View) */
+        .card-body {
+            padding: 16px 18px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .file-meta-info h4 {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-meta-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.22s var(--spring-easing);
+            white-space: nowrap;
+        }
+
+        .btn-card-download {
+            background: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-accent);
+        }
+
+        .btn-card-download:hover {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-accent));
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-card-view {
+            background: linear-gradient(135deg, var(--purple-primary) 0%, #3b0764 100%);
+            border: 1px solid transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 16px -4px rgba(88, 28, 135, 0.35);
+        }
+
+        .btn-card-view:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -4px rgba(88, 28, 135, 0.45);
+        }
+
+        /* Empty Vault State */
+        .empty-vault-box {
+            grid-column: 1 / -1;
+            background: var(--bg-card);
+            backdrop-filter: blur(22px);
+            border: 1px dashed var(--border-gold);
+            border-radius: 26px;
+            padding: 60px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .empty-vault-box .empty-icon {
+            font-size: 48px;
+        }
+
+        .empty-vault-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--purple-primary);
+        }
+
+        .empty-vault-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 420px;
+        }
+
+        /* =====================================================================
+           BIG VIEW LIGHTBOX MODAL (TOP: DOWNLOAD, DELETE, X CLOSE)
+           ===================================================================== */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 17, 34, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .lightbox-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Top Lightbox Toolbar */
+        .lightbox-top-bar {
+            height: 74px;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            flex-shrink: 0;
+            gap: 12px;
+        }
+
+        .lightbox-title-group {
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .lightbox-title-group h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lightbox-title-group span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .lightbox-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .lb-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.22s var(--spring-easing);
+            white-space: nowrap;
+        }
+
+        .lb-btn-download {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-accent) 100%);
+            color: #ffffff;
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+
+        .lb-btn-download:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 22px rgba(217, 119, 6, 0.45);
+        }
+
+        .lb-btn-delete {
+            background: rgba(225, 29, 72, 0.85);
+            color: #ffffff;
+            border-color: rgba(251, 113, 133, 0.45);
+        }
+
+        .lb-btn-delete:hover {
+            background: #e11d48;
+            transform: scale(1.04);
+        }
+
+        .lb-btn-close {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.22s var(--spring-easing);
+            flex-shrink: 0;
+        }
+
+        .lb-btn-close:hover {
+            background: #ffffff;
+            color: var(--purple-primary);
+            transform: rotate(90deg) scale(1.08);
+        }
+
+        /* Lightbox Center Stage */
+        .lightbox-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            overflow: auto;
+        }
+
+        .lightbox-stage img {
+            max-width: 90vw;
+            max-height: 78vh;
+            border-radius: 18px;
+            border: 2px solid var(--border-gold);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+            object-fit: contain;
+        }
+
+        .lightbox-stage iframe {
+            width: min(920px, 92vw);
+            height: 78vh;
+            border-radius: 18px;
+            border: 2px solid var(--border-gold);
+            background: #ffffff;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+        }
+
+        .lightbox-doc-fallback {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 26px;
+            padding: 44px;
+            text-align: center;
+            max-width: 460px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* =====================================================================
+           5GB LIMIT HICCUP ALERT MODAL
+           ===================================================================== */
+        .hiccup-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 27, 46, 0.6);
+            backdrop-filter: blur(14px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .hiccup-modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .hiccup-modal-box {
+            background: var(--bg-card);
+            border: 2px solid #f59e0b;
+            border-radius: 26px;
+            padding: 34px;
+            max-width: 440px;
+            width: 92%;
+            text-align: center;
+            box-shadow: 0 30px 60px -15px rgba(88, 28, 135, 0.35);
+            transform: scale(0.92);
+            transition: transform 0.3s var(--spring-easing);
+        }
+
+        .hiccup-modal-overlay.open .hiccup-modal-box {
+            transform: scale(1);
+        }
+
+        /* =====================================================================
+           RESPONSIVE MEDIA QUERIES FOR MOBILE DEVICES (iPhone 7 & smaller)
+           ===================================================================== */
+        @media (max-width: 768px) {
+            .top-navbar {
+                padding: 0 12px;
+                height: 60px;
+            }
+            .nav-subtitle {
+                display: none;
+            }
+            .user-pill {
+                padding: 6px 12px;
+                font-size: 11.5px;
+            }
+            .back-workspace-btn {
+                padding: 6px 12px;
+                font-size: 11.5px;
+            }
+            .vault-wrapper {
+                padding: 18px 12px;
+                gap: 20px;
+            }
+            .vault-hero-card {
+                padding: 20px 16px;
+                border-radius: 20px;
+            }
+            .storage-widget {
+                min-width: 100%;
+            }
+            .upload-vault-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 13px 20px;
+            }
+            .filter-dock-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .category-dock {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .search-vault-box {
+                max-width: 100%;
+            }
+            .vault-grid {
+                grid-template-columns: 1fr;
+            }
+            .lightbox-top-bar {
+                padding: 0 12px;
+                height: 64px;
+            }
+            .lb-action-btn span {
+                display: none;
+            }
+            .lb-action-btn {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-canvas">
+        <div class="aurora-orb orb-purple"></div>
+        <div class="aurora-orb orb-gold"></div>
+        <div class="aurora-orb orb-center"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar">
+        <a href="/ai" class="nav-brand">
+            <div class="nav-logo-badge">NY</div>
+            <div class="nav-title-group">
+                <div class="nav-title">Nova<span>Youth</span> Vault</div>
+                <div class="nav-subtitle">ENCRYPTED PERSONAL STORAGE</div>
+            </div>
+        </a>
+
+        <div class="nav-actions">
+            <div class="user-pill" id="vaultUserBadge">👤 Rayyan's Vault</div>
+            <a href="/ai" class="back-workspace-btn">
+                <span>← Back to AI Studio</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Vault Studio -->
+    <main class="vault-wrapper">
+
+        <!-- Hero Section with Big Heading, 5GB Meter, and Upload Button -->
+        <section class="vault-hero-card">
+            <div class="hero-text-block">
+                <h1>My <span>Personal Vault</span></h1>
+                <p>Private cloud sanctuary for your images, PDFs, and study documents.</p>
+            </div>
+
+            <div class="storage-and-upload">
+                <div class="storage-widget">
+                    <div class="storage-labels">
+                        <span id="storageUsedText">0.00 MB Used</span>
+                        <span class="quota-sub">5.00 GB Limit</span>
+                    </div>
+                    <div class="storage-track">
+                        <div class="storage-fill" id="storageProgressBar"></div>
+                    </div>
+                </div>
+
+                <!-- Hidden File Input + Styled Upload Trigger -->
+                <input type="file" id="vaultFileInput" accept="image/*,.pdf,.doc,.docx,.txt" style="display: none;" onchange="handleVaultUpload(event)">
+                <button class="upload-vault-btn" onclick="triggerFileSelect()">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Upload to Vault</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Category Filter Sections (All | PDFs | Docs | Images) & Search -->
+        <section class="filter-dock-row">
+            <div class="category-dock" role="tablist">
+                <button class="filter-tab active" data-filter="all" onclick="setVaultFilter('all', this)">
+                    <span>All</span>
+                    <span class="tab-count" id="countAll">0</span>
+                </button>
+                <button class="filter-tab" data-filter="pdf" onclick="setVaultFilter('pdf', this)">
+                    <span>PDFs</span>
+                    <span class="tab-count" id="countPdf">0</span>
+                </button>
+                <button class="filter-tab" data-filter="doc" onclick="setVaultFilter('doc', this)">
+                    <span>Docs</span>
+                    <span class="tab-count" id="countDoc">0</span>
+                </button>
+                <button class="filter-tab" data-filter="image" onclick="setVaultFilter('image', this)">
+                    <span>Images</span>
+                    <span class="tab-count" id="countImage">0</span>
+                </button>
+            </div>
+
+            <div class="search-vault-box">
+                <span>🔍</span>
+                <input type="text" id="vaultSearchInput" placeholder="Search your files..." oninput="renderVaultGrid()">
+            </div>
+        </section>
+
+        <!-- Dynamic Cards Grid -->
+        <section class="vault-grid" id="vaultGrid"></section>
+
+    </main>
+
+    <!-- Big View Lightbox Modal (Top: Download, Delete, X Close) -->
+    <div class="lightbox-overlay" id="vaultLightbox">
+        <div class="lightbox-top-bar">
+            <div class="lightbox-title-group">
+                <h3 id="lbFileName">Document Preview</h3>
+                <span id="lbFileMeta">PDF • 1.2 MB</span>
+            </div>
+
+            <div class="lightbox-top-actions">
+                <a id="lbDownloadBtn" href="#" download class="lb-action-btn lb-btn-download">
+                    <span>⬇ Download</span>
+                </a>
+                <button id="lbDeleteBtn" class="lb-action-btn lb-btn-delete" onclick="deleteCurrentLightboxFile()">
+                    <span>🗑 Delete</span>
+                </button>
+                <button class="lb-btn-close" onclick="closeLightbox()" title="Close Preview">✕</button>
+            </div>
+        </div>
+
+        <div class="lightbox-stage" id="lbStage"></div>
+    </div>
+
+    <!-- 5GB Limit Hiccup Popup Modal -->
+    <div class="hiccup-modal-overlay" id="hiccupModal">
+        <div class="hiccup-modal-box">
+            <div style="font-size: 46px; margin-bottom: 10px;">⚠️</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--purple-primary); margin-bottom: 8px;">Storage Limit Reached</h3>
+            <p id="hiccupMessageText" style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 22px;">
+                Sorry, 5 GB limit is up! Please clear your storage or upgrade.
+            </p>
+            <button onclick="closeHiccupModal()" style="width: 100%; padding: 13px; border-radius: 14px; border: none; background: linear-gradient(135deg, var(--purple-primary), #3b0764); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const FIVE_GB = 5 * 1024 * 1024 * 1024;
+        const storedUser = JSON.parse(localStorage.getItem('nova_user') || 'null');
+        const currentUsername = storedUser && storedUser.name ? storedUser.name.trim() : 'Rayyan';
+
+        document.getElementById('vaultUserBadge').textContent = `👤 ${currentUsername}'s Vault`;
+
+        let userFiles = [];
+        let totalBytesUsed = 0;
+        let activeFilter = 'all';
+        let currentlyViewingFile = null;
+
+        // Format bytes cleanly
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Load only this user's vault data from database_{{name}}.json
+        async function loadUserVault() {
+            try {
+                const res = await fetch(`/api/vault/${encodeURIComponent(currentUsername)}`);
+                const data = await res.json();
+                userFiles = data.files || [];
+                totalBytesUsed = data.totalBytesUsed || 0;
+                updateStorageUI();
+                updateCategoryCounts();
+                renderVaultGrid();
+            } catch (err) {
+                console.error('Failed to load vault:', err);
+            }
+        }
+
+        function updateStorageUI() {
+            const pct = Math.min(100, (totalBytesUsed / FIVE_GB) * 100);
+            document.getElementById('storageUsedText').textContent = `${formatFileSize(totalBytesUsed)} Used (${pct.toFixed(1)}%)`;
+            const bar = document.getElementById('storageProgressBar');
+            bar.style.width = `${pct}%`;
+            bar.classList.toggle('danger', pct >= 90);
+        }
+
+        function updateCategoryCounts() {
+            document.getElementById('countAll').textContent = userFiles.length;
+            document.getElementById('countPdf').textContent = userFiles.filter(f => f.category === 'pdf').length;
+            document.getElementById('countDoc').textContent = userFiles.filter(f => f.category === 'doc').length;
+            document.getElementById('countImage').textContent = userFiles.filter(f => f.category === 'image').length;
+        }
+
+        function setVaultFilter(filterType, btnEl) {
+            activeFilter = filterType;
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderVaultGrid();
+        }
+
+        function triggerFileSelect() {
+            // Immediate client-side hiccup check if already at 5GB limit
+            if (totalBytesUsed >= FIVE_GB) {
+                showHiccupModal('Sorry, 5 GB limit is up! Please clear your storage or upgrade.');
+                return;
+            }
+            document.getElementById('vaultFileInput').click();
+        }
+
+        async function handleVaultUpload(event) {
+            const file = event.target.files[0];
+            event.target.value = ''; // Reset input
+            if (!file) return;
+
+            // Check 5GB limit before uploading
+            if (totalBytesUsed + file.size > FIVE_GB) {
+                showHiccupModal('Sorry, 5 GB limit is up! Please clear your storage or upgrade.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('username', currentUsername);
+            formData.append('file', file);
+
+            try {
+                const res = await fetch('/api/vault/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (!res.ok) {
+                    showHiccupModal(result.error || 'Sorry, 5 GB limit is up! Please clear your storage or upgrade.');
+                    return;
+                }
+
+                await loadUserVault();
+            } catch (err) {
+                showHiccupModal('Unable to reach server to upload file.');
+            }
+        }
+
+        function renderVaultGrid() {
+            const grid = document.getElementById('vaultGrid');
+            const query = document.getElementById('vaultSearchInput').value.trim().toLowerCase();
+
+            const filtered = userFiles.filter(file => {
+                const matchesCategory = activeFilter === 'all' || file.category === activeFilter;
+                const matchesSearch = file.name.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-vault-box">
+                        <div class="empty-icon">🗄️</div>
+                        <h3>No Files Found Here</h3>
+                        <p>Upload your images, PDFs, or documents using the button above to store them safely in your personal 5 GB vault.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(file => {
+                const uploadDate = new Date(file.uploadedAt).toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+
+                let previewHTML = '';
+                if (file.category === 'image') {
+                    previewHTML = `<img src="${file.url}" alt="${file.name}" loading="lazy">`;
+                } else if (file.category === 'pdf') {
+                    previewHTML = `
+                        <div class="doc-preview-visual">
+                            <div class="doc-icon-badge pdf">📕</div>
+                            <span style="font-size: 12px; font-weight: 700; color: #b91c1c;">PDF Document</span>
+                        </div>
+                    `;
+                } else {
+                    previewHTML = `
+                        <div class="doc-preview-visual">
+                            <div class="doc-icon-badge doc">📄</div>
+                            <span style="font-size: 12px; font-weight: 700; color: var(--purple-primary);">Study Document</span>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="vault-card">
+                        <div class="card-preview-area" onclick="openLightbox('${file.id}')">
+                            ${previewHTML}
+                            <span class="type-corner-badge">${file.category}</span>
+                            <div class="preview-hover-overlay">
+                                <span class="preview-hover-pill">🔍 Click to Expand</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-meta-info">
+                                <h4 title="${file.name}">${file.name}</h4>
+                                <div class="file-meta-sub">
+                                    <span>${formatFileSize(file.size)}</span>
+                                    <span>${uploadDate}</span>
+                                </div>
+                            </div>
+                            <div class="card-actions-row">
+                                <a href="${file.url}" download="${file.name}" class="card-btn btn-card-download">
+                                    <span>⬇ Download</span>
+                                </a>
+                                <button class="card-btn btn-card-view" onclick="openLightbox('${file.id}')">
+                                    <span>👁 View</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Big View Lightbox Controls
+        function openLightbox(fileId) {
+            const file = userFiles.find(f => f.id === fileId);
+            if (!file) return;
+
+            currentlyViewingFile = file;
+            document.getElementById('lbFileName').textContent = file.name;
+            document.getElementById('lbFileMeta').textContent = `${file.category.toUpperCase()} • ${formatFileSize(file.size)}`;
+
+            const dlBtn = document.getElementById('lbDownloadBtn');
+            dlBtn.href = file.url;
+            dlBtn.setAttribute('download', file.name);
+
+            const stage = document.getElementById('lbStage');
+            if (file.category === 'image') {
+                stage.innerHTML = `<img src="${file.url}" alt="${file.name}">`;
+            } else if (file.category === 'pdf') {
+                stage.innerHTML = `<iframe src="${file.url}" title="${file.name}"></iframe>`;
+            } else {
+                stage.innerHTML = `
+                    <div class="lightbox-doc-fallback">
+                        <div style="font-size: 56px; margin-bottom: 12px;">📄</div>
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--purple-primary); margin-bottom: 8px;">${file.name}</h3>
+                        <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 20px;">Document ready for download (${formatFileSize(file.size)}).</p>
+                        <a href="${file.url}" download="${file.name}" class="lb-action-btn lb-btn-download" style="display: inline-flex;">⬇ Download File</a>
+                    </div>
+                `;
+            }
+
+            document.getElementById('vaultLightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('vaultLightbox').classList.remove('open');
+            document.getElementById('lbStage').innerHTML = '';
+            currentlyViewingFile = null;
+        }
+
+        async function deleteCurrentLightboxFile() {
+            if (!currentlyViewingFile) return;
+            const fileId = currentlyViewingFile.id;
+
+            try {
+                const res = await fetch(`/api/vault/${encodeURIComponent(currentUsername)}/${encodeURIComponent(fileId)}`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    closeLightbox();
+                    await loadUserVault();
+                }
+            } catch (err) {
+                console.error('Delete failed:', err);
+            }
+        }
+
+        function showHiccupModal(message) {
+            document.getElementById('hiccupMessageText').textContent = message;
+            document.getElementById('hiccupModal').classList.add('open');
+        }
+
+        function closeHiccupModal() {
+            document.getElementById('hiccupModal').classList.remove('open');
+        }
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeHiccupModal();
+            }
+        });
+
+        // Initialize Vault
+        loadUserVault();
+    </script>
+</body>
+</html>
